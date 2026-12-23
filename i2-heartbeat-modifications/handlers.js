@@ -31,7 +31,7 @@ async function heartbeat(force) {
         log(`Ran flavor domestic/${config.heartbeat.lf.flavor} for ${config.heartbeat.lf.duration} frames with background ${config.heartbeat.lf.background}.`)
         const music = require("./lot8smusic.json")
         await i2.playlistManager.loadPres((music[Math.round(Math.random() * music.length)] || music[0]), config.heartbeat.lf.duration, 5)
-        const timeToRunMusic = i2.playlistManager.formatStart((new Date() / 1) + ((config.heartbeat.lf.delay + 3) * 1000))
+        const timeToRunMusic = i2.playlistManager.formatStart((new Date() / 1) + ((config.heartbeat.lf.delay + 2) * 1000))
         await i2.playlistManager.runPres(5, timeToRunMusic)
         await i2.playlistManager.handlePlaylist(`domestic/${config.heartbeat.lf.flavor}`, config.heartbeat.lf.duration, "4", background, delay, cancelFlavors, startFlavors)
         log("Playlist handled successfully.")
@@ -131,7 +131,7 @@ function log(message, forceDebugEnable, onBoot) {
         const port = configuration.port || 9092;
         console.log(centerText(`View at: http://localhost:${port}`, width));
         console.log(centerText(`##########################################`, width));
-        console.log(centerText(`Made by Dalk`, width));
+        console.log(centerText(`Made by 45 Degrees`, width));
         console.log(centerText(`Built for IntelliStar 2 (Model: ${configuration.star})`, width));
         console.log(centerText(`##########################################`, width));
         const debugtxt = path.join(__dirname, "debug.txt")
